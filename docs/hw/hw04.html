@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/layout.css">
+    <link rel="stylesheet" href="/assets/css/navigation.css">
+    <link rel="stylesheet" href="/assets/css/content.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <style>
+      /* Alignment */
+      mtable.right-align mtd,
+      mtable mtd.right-align,
+      mtable.left-align mtd.right-align,
+      mtable.aligned mtd:nth-child(odd) {
+        justify-items: end;
+        text-align: right;
+      }
+      mtable.cases mtd,
+      mtable.left-align mtd,
+      mtable mtd.left-align,
+      mtable.aligned mtd:nth-child(even),
+      math:is(:not([display])) > mtable.multiline-equation mtd {
+        justify-items: start;
+        text-align: left;
+      }
+      mtable.cases mtd,
+      mtable.aligned mtd,
+      mtable mtd.flushed,
+      mtable mtd.left-flush {
+        padding-left: 0;
+      }
+      mtable.cases mtd,
+      mtable.aligned mtd,
+      mtable mtd.flushed,
+      mtable mtd.right-flush {
+        padding-right: 0;
+      }
+      
+      /* Tables */
+      mtable {
+        math-style: inherit;
+      }
+      mtd {
+        math-depth: auto-add;
+        math-style: compact;
+        math-shift: compact;
+      }
+      
+      /* Equations */
+      mtable.multiline-equation mtd {
+        math-depth: inherit;
+        math-style: inherit;
+        math-shift: inherit;
+        padding: 0;
+      }
+      math > mtable.multiline-equation mtr:not(:last-child) mtd {
+        padding-bottom: 0.5em;
+      }
+      
+      /* Fractions */
+      mfrac {
+        padding-inline: 0;
+        margin-inline: 0.1em;
+      }
+      
+      /* Accents */
+      mover[accent="true" i] > :first-child {
+        font-feature-settings: "dtls";
+      }
+      mover.dotted[accent="true" i] > :first-child {
+        font-feature-settings: "dtls" 0;
+      }
+      
+      /* Other rules for scriptlevel, displaystyle and math-shift */
+      munder > :nth-child(2),
+      munderover > :nth-child(2) {
+        math-shift: compact
+      }
+      munder[accentunder="true" i] > :not(:first-child),
+      mover[accent="true" i] > :not(:first-child) {
+        math-depth: inherit;
+        math-style: inherit;
+        math-shift: inherit;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="side-bar">
+      <div class="site-header"><a class="site-title" href="/">cs396-f26</a><span style="white-space: pre-wrap">&#x20;</span><button class="site-button" id="menu-button" aria-label="Menu" aria-expanded="false"><svg class="jtd-icon jtd-icon-menu" aria-hidden="true"><use href="/assets/icons/symbols.svg#menu"></use></svg></button></div>
+      <nav class="jtd-nav" aria-label="Main">
+        <ul class="jtd-nav-list">
+          <li class="jtd-nav-item" data-nav-id="home"><a class="jtd-nav-link" href="/index.html">Home</a></li>
+          <li class="jtd-nav-item" data-nav-id="syllabus"><a class="jtd-nav-link" href="/syllabus.html">Syllabus</a></li>
+          <li class="jtd-nav-item" data-nav-id="lec">
+            <div class="jtd-nav-section"><button class="jtd-nav-section-toggle" type="button" aria-expanded="true" aria-controls="jtd-nav-children-lec"><span class="jtd-nav-section-title">Lectures</span><span style="white-space: pre-wrap">&#x20;</span><svg class="jtd-icon jtd-icon-chevron-right" aria-hidden="true"><use href="/assets/icons/symbols.svg#chevron-right"></use></svg></button></div>
+            <ul class="jtd-nav-list" id="jtd-nav-children-lec">
+              <li class="jtd-nav-item" data-nav-id="notes:lec01+intro"><a class="jtd-nav-link" href="/lec/lec01+intro/notes.html">N-01: Intro</a></li>
+              <li class="jtd-nav-item" data-nav-id="notes:lec02+ethics+ethical-issues"><a class="jtd-nav-link" href="/lec/lec02+ethics+ethical-issues/notes.html">N-02: Ethical Issues</a></li>
+              <li class="jtd-nav-item" data-nav-id="annotated:lec02+ethics+ethical-issues"><a class="jtd-nav-link" href="/lec/lec02+ethics+ethical-issues/annotated.html">A-02: Ethical Issues</a></li>
+              <li class="jtd-nav-item" data-nav-id="notes:lec03+ethics+public-obligations"><a class="jtd-nav-link" href="/lec/lec03+ethics+public-obligations/notes.html">N-03: Public Obligations</a></li>
+              <li class="jtd-nav-item" data-nav-id="annotated:lec03+ethics+public-obligations"><a class="jtd-nav-link" href="/lec/lec03+ethics+public-obligations/annotated.html">A-03: Public Obligations</a></li>
+              <li class="jtd-nav-item" data-nav-id="notes:lec04+ethics+frameworks-and-practices"><a class="jtd-nav-link" href="/lec/lec04+ethics+frameworks-and-practices/notes.html">N-04: Ethical Frameworks and Best Practices</a></li>
+              <li class="jtd-nav-item" data-nav-id="annotated:lec04+ethics+frameworks-and-practices"><a class="jtd-nav-link" href="/lec/lec04+ethics+frameworks-and-practices/annotated.html">A-04: Ethical Frameworks and Best Practices</a></li>
+              <li class="jtd-nav-item" data-nav-id="notes:lec05+foundations-and-systems+basic-definitions"><a class="jtd-nav-link" href="/lec/lec05+foundations-and-systems+basic-definitions/notes.html">N-05: Basic Definitions</a></li>
+              <li class="jtd-nav-item" data-nav-id="annotated:lec05+foundations-and-systems+basic-definitions"><a class="jtd-nav-link" href="/lec/lec05+foundations-and-systems+basic-definitions/annotated.html">A-05: Basic Definitions</a></li>
+              <li class="jtd-nav-item" data-nav-id="notes:lec06+foundations-and-systems+design-principles"><a class="jtd-nav-link" href="/lec/lec06+foundations-and-systems+design-principles/notes.html">N-06: Design Principles</a></li>
+              <li class="jtd-nav-item" data-nav-id="annotated:lec06+foundations-and-systems+design-principles"><a class="jtd-nav-link" href="/lec/lec06+foundations-and-systems+design-principles/annotated.html">A-06: Design Principles</a></li>
+              <li class="jtd-nav-item" data-nav-id="notes:lec07+foundations-and-systems+protection-states-and-access-control"><a class="jtd-nav-link" href="/lec/lec07+foundations-and-systems+protection-states-and-access-control/notes.html">N-07: Protection States and Access Control</a></li>
+              <li class="jtd-nav-item" data-nav-id="annotated:lec07+foundations-and-systems+protection-states-and-access-control"><a class="jtd-nav-link" href="/lec/lec07+foundations-and-systems+protection-states-and-access-control/annotated.html">A-07: Protection States and Access Control</a></li>
+              <li class="jtd-nav-item" data-nav-id="notes:lec08+foundations-and-systems+security-policies-and-lattices"><a class="jtd-nav-link" href="/lec/lec08+foundations-and-systems+security-policies-and-lattices/notes.html">N-08: Security Policies and Lattices</a></li>
+              <li class="jtd-nav-item" data-nav-id="annotated:lec08+foundations-and-systems+security-policies-and-lattices"><a class="jtd-nav-link" href="/lec/lec08+foundations-and-systems+security-policies-and-lattices/annotated.html">A-08: Security Policies and Lattices</a></li>
+              <li class="jtd-nav-item" data-nav-id="notes:lec09+foundations-and-systems+bell-lapadula-model"><a class="jtd-nav-link" href="/lec/lec09+foundations-and-systems+bell-lapadula-model/notes.html">N-09: Bell-LaPadula Model</a></li>
+              <li class="jtd-nav-item" data-nav-id="annotated:lec09+foundations-and-systems+bell-lapadula-model"><a class="jtd-nav-link" href="/lec/lec09+foundations-and-systems+bell-lapadula-model/annotated.html">A-09: Bell-LaPadula Model</a></li>
+              <li class="jtd-nav-item" data-nav-id="notes:lec10+foundations-and-systems+biba-model-and-other-policies"><a class="jtd-nav-link" href="/lec/lec10+foundations-and-systems+biba-model-and-other-policies/notes.html">N-10: Biba Model and Other Policies</a></li>
+              <li class="jtd-nav-item" data-nav-id="annotated:lec10+foundations-and-systems+biba-model-and-other-policies"><a class="jtd-nav-link" href="/lec/lec10+foundations-and-systems+biba-model-and-other-policies/annotated.html">A-10: Biba Model and Other Policies</a></li>
+              <li class="jtd-nav-item" data-nav-id="notes:lec11+foundations-and-systems+access-control-lists"><a class="jtd-nav-link" href="/lec/lec11+foundations-and-systems+access-control-lists/notes.html">N-11: Access Control Lists</a></li>
+              <li class="jtd-nav-item" data-nav-id="annotated:lec11+foundations-and-systems+access-control-lists"><a class="jtd-nav-link" href="/lec/lec11+foundations-and-systems+access-control-lists/annotated.html">A-11: Access Control Lists</a></li>
+              <li class="jtd-nav-item" data-nav-id="notes:lec12+foundations-and-systems+capability-lists"><a class="jtd-nav-link" href="/lec/lec12+foundations-and-systems+capability-lists/notes.html">N-12: Capability Lists</a></li>
+              <li class="jtd-nav-item" data-nav-id="annotated:lec12+foundations-and-systems+capability-lists"><a class="jtd-nav-link" href="/lec/lec12+foundations-and-systems+capability-lists/annotated.html">A-12: Capability Lists</a></li>
+              <li class="jtd-nav-item" data-nav-id="notes:lec13+foundations-and-systems+authentication"><a class="jtd-nav-link" href="/lec/lec13+foundations-and-systems+authentication/notes.html">N-13: Authentication</a></li>
+              <li class="jtd-nav-item" data-nav-id="annotated:lec13+foundations-and-systems+authentication"><a class="jtd-nav-link" href="/lec/lec13+foundations-and-systems+authentication/annotated.html">A-13: Authentication</a></li>
+              <li class="jtd-nav-item" data-nav-id="notes:lec14+software+vulnerability-classes"><a class="jtd-nav-link" href="/lec/lec14+software+vulnerability-classes/notes.html">N-14: Vulnerability Classes</a></li>
+              <li class="jtd-nav-item" data-nav-id="annotated:lec14+software+vulnerability-classes"><a class="jtd-nav-link" href="/lec/lec14+software+vulnerability-classes/annotated.html">A-14: Vulnerability Classes</a></li>
+              <li class="jtd-nav-item" data-nav-id="notes:lec15+software+systems-recap"><a class="jtd-nav-link" href="/lec/lec15+software+systems-recap/notes.html">N-15: Systems Recap</a></li>
+              <li class="jtd-nav-item" data-nav-id="annotated:lec15+software+systems-recap"><a class="jtd-nav-link" href="/lec/lec15+software+systems-recap/annotated.html">A-15: Systems Recap</a></li>
+              <li class="jtd-nav-item" data-nav-id="notes:lec16+software+memory-vulnerabilities"><a class="jtd-nav-link" href="/lec/lec16+software+memory-vulnerabilities/notes.html">N-16: Memory Vulnerabilities</a></li>
+              <li class="jtd-nav-item" data-nav-id="annotated:lec16+software+memory-vulnerabilities"><a class="jtd-nav-link" href="/lec/lec16+software+memory-vulnerabilities/annotated.html">A-16: Memory Vulnerabilities</a></li>
+              <li class="jtd-nav-item" data-nav-id="notes:lec17+software+memory-defenses"><a class="jtd-nav-link" href="/lec/lec17+software+memory-defenses/notes.html">N-17: Memory Defenses</a></li>
+              <li class="jtd-nav-item" data-nav-id="annotated:lec17+software+memory-defenses"><a class="jtd-nav-link" href="/lec/lec17+software+memory-defenses/annotated.html">A-17: Memory Defenses</a></li>
+              <li class="jtd-nav-item" data-nav-id="notes:lec18+software+subverting-memory-defenses"><a class="jtd-nav-link" href="/lec/lec18+software+subverting-memory-defenses/notes.html">N-18: Subverting Memory Defenses</a></li>
+              <li class="jtd-nav-item" data-nav-id="annotated:lec18+software+subverting-memory-defenses"><a class="jtd-nav-link" href="/lec/lec18+software+subverting-memory-defenses/annotated.html">A-18: Subverting Memory Defenses</a></li>
+              <li class="jtd-nav-item" data-nav-id="notes:lec19+software+robust-programming-principles"><a class="jtd-nav-link" href="/lec/lec19+software+robust-programming-principles/notes.html">N-19: Robust Programming Principles</a></li>
+              <li class="jtd-nav-item" data-nav-id="annotated:lec19+software+robust-programming-principles"><a class="jtd-nav-link" href="/lec/lec19+software+robust-programming-principles/annotated.html">A-19: Robust Programming Principles</a></li>
+              <li class="jtd-nav-item" data-nav-id="notes:lec20+software+robust-programming-examples"><a class="jtd-nav-link" href="/lec/lec20+software+robust-programming-examples/notes.html">N-20: Robust Programming Examples</a></li>
+              <li class="jtd-nav-item" data-nav-id="annotated:lec20+software+robust-programming-examples"><a class="jtd-nav-link" href="/lec/lec20+software+robust-programming-examples/annotated.html">A-20: Robust Programming Examples</a></li>
+              <li class="jtd-nav-item" data-nav-id="notes:lec21+software+malware"><a class="jtd-nav-link" href="/lec/lec21+software+malware/notes.html">N-21: Malware</a></li>
+              <li class="jtd-nav-item" data-nav-id="annotated:lec21+software+malware"><a class="jtd-nav-link" href="/lec/lec21+software+malware/annotated.html">A-21: Malware</a></li>
+              <li class="jtd-nav-item" data-nav-id="notes:lec22+cryptography+cryptosystems-and-ciphers"><a class="jtd-nav-link" href="/lec/lec22+cryptography+cryptosystems-and-ciphers/notes.html">N-22: Cryptosystems and Ciphers</a></li>
+              <li class="jtd-nav-item" data-nav-id="annotated:lec22+cryptography+cryptosystems-and-ciphers"><a class="jtd-nav-link" href="/lec/lec22+cryptography+cryptosystems-and-ciphers/annotated.html">A-22: Cryptosystems and Ciphers</a></li>
+              <li class="jtd-nav-item" data-nav-id="notes:lec23+cryptography+symmetric~otp-and-perfect-secrecy"><a class="jtd-nav-link" href="/lec/lec23+cryptography+symmetric~otp-and-perfect-secrecy/notes.html">N-23: OTP and Perfect Secrecy</a></li>
+              <li class="jtd-nav-item" data-nav-id="annotated:lec23+cryptography+symmetric~otp-and-perfect-secrecy"><a class="jtd-nav-link" href="/lec/lec23+cryptography+symmetric~otp-and-perfect-secrecy/annotated.html">A-23: OTP and Perfect Secrecy</a></li>
+              <li class="jtd-nav-item" data-nav-id="notes:lec24+cryptography+symmetric~stream-and-block-ciphers"><a class="jtd-nav-link" href="/lec/lec24+cryptography+symmetric~stream-and-block-ciphers/notes.html">N-24: Stream and Block Ciphers</a></li>
+              <li class="jtd-nav-item" data-nav-id="annotated:lec24+cryptography+symmetric~stream-and-block-ciphers"><a class="jtd-nav-link" href="/lec/lec24+cryptography+symmetric~stream-and-block-ciphers/annotated.html">A-24: Stream and Block Ciphers</a></li>
+              <li class="jtd-nav-item" data-nav-id="notes:lec25+cryptography+symmetric~block-cipher-modes,des-and-aes"><a class="jtd-nav-link" href="/lec/lec25+cryptography+symmetric~block-cipher-modes,des-and-aes/notes.html">N-25: Block Cipher Modes, DES and AES</a></li>
+              <li class="jtd-nav-item" data-nav-id="annotated:lec25+cryptography+symmetric~block-cipher-modes,des-and-aes"><a class="jtd-nav-link" href="/lec/lec25+cryptography+symmetric~block-cipher-modes,des-and-aes/annotated.html">A-25: Block Cipher Modes, DES and AES</a></li>
+              <li class="jtd-nav-item" data-nav-id="notes:lec26+cryptography+asymmetric~dhke"><a class="jtd-nav-link" href="/lec/lec26+cryptography+asymmetric~dhke/notes.html">N-26: DHKE</a></li>
+              <li class="jtd-nav-item" data-nav-id="annotated:lec26+cryptography+asymmetric~dhke"><a class="jtd-nav-link" href="/lec/lec26+cryptography+asymmetric~dhke/annotated.html">A-26: DHKE</a></li>
+              <li class="jtd-nav-item" data-nav-id="notes:lec27+cryptography+asymmetric~rsa-and-digital-signatures"><a class="jtd-nav-link" href="/lec/lec27+cryptography+asymmetric~rsa-and-digital-signatures/notes.html">N-27: RSA &amp; Digital Signatures</a></li>
+              <li class="jtd-nav-item" data-nav-id="annotated:lec27+cryptography+asymmetric~rsa-and-digital-signatures"><a class="jtd-nav-link" href="/lec/lec27+cryptography+asymmetric~rsa-and-digital-signatures/annotated.html">A-27: RSA &amp; Digital Signatures</a></li>
+              <li class="jtd-nav-item" data-nav-id="notes:lec28+cryptography+forgery-and-hashing"><a class="jtd-nav-link" href="/lec/lec28+cryptography+forgery-and-hashing/notes.html">N-28: Forgery &amp; Hashing</a></li>
+              <li class="jtd-nav-item" data-nav-id="annotated:lec28+cryptography+forgery-and-hashing"><a class="jtd-nav-link" href="/lec/lec28+cryptography+forgery-and-hashing/annotated.html">A-28: Forgery &amp; Hashing</a></li>
+              <li class="jtd-nav-item" data-nav-id="notes:lec29+cryptography+mac-and-secure-communications"><a class="jtd-nav-link" href="/lec/lec29+cryptography+mac-and-secure-communications/notes.html">N-29: MAC &amp; Secure Communications</a></li>
+              <li class="jtd-nav-item" data-nav-id="annotated:lec29+cryptography+mac-and-secure-communications"><a class="jtd-nav-link" href="/lec/lec29+cryptography+mac-and-secure-communications/annotated.html">A-29: MAC &amp; Secure Communications</a></li>
+              <li class="jtd-nav-item" data-nav-id="notes:lec30+network-and-web+browsers,js,app-security"><a class="jtd-nav-link" href="/lec/lec30+network-and-web+browsers,js,app-security/notes.html">N-30: Browsers, JS, and App Security</a></li>
+              <li class="jtd-nav-item" data-nav-id="annotated:lec30+network-and-web+browsers,js,app-security"><a class="jtd-nav-link" href="/lec/lec30+network-and-web+browsers,js,app-security/annotated.html">A-30: Browsers, JS, and App Security</a></li>
+              <li class="jtd-nav-item" data-nav-id="notes:lec31+network-and-web+injection"><a class="jtd-nav-link" href="/lec/lec31+network-and-web+injection/notes.html">N-31: Injection</a></li>
+              <li class="jtd-nav-item" data-nav-id="annotated:lec31+network-and-web+injection"><a class="jtd-nav-link" href="/lec/lec31+network-and-web+injection/annotated.html">A-31: Injection</a></li>
+            </ul>
+          </li>
+          <li class="jtd-nav-item" data-nav-id="lab">
+            <div class="jtd-nav-section"><button class="jtd-nav-section-toggle" type="button" aria-expanded="true" aria-controls="jtd-nav-children-lab"><span class="jtd-nav-section-title">Labs</span><span style="white-space: pre-wrap">&#x20;</span><svg class="jtd-icon jtd-icon-chevron-right" aria-hidden="true"><use href="/assets/icons/symbols.svg#chevron-right"></use></svg></button></div>
+            <ul class="jtd-nav-list" id="jtd-nav-children-lab">
+              <li class="jtd-nav-item" data-nav-id="lab0"><a class="jtd-nav-link" href="/lab/lab00.html">00: Intro to pwn.college and Bash Refresher</a></li>
+              <li class="jtd-nav-item" data-nav-id="lab1"><a class="jtd-nav-link" href="/lab/lab01.html">01: Bash and Python Refresher</a></li>
+              <li class="jtd-nav-item" data-nav-id="lab2"><a class="jtd-nav-link" href="/lab/lab02.html">02: Linux Permissions</a></li>
+              <li class="jtd-nav-item" data-nav-id="lab3"><a class="jtd-nav-link" href="/lab/lab03.html">03: Access Control</a></li>
+              <li class="jtd-nav-item" data-nav-id="lab4"><a class="jtd-nav-link" href="/lab/lab04.html">04: Implementing Access Control and Debugging Refresher</a></li>
+              <li class="jtd-nav-item" data-nav-id="lab5"><a class="jtd-nav-link" href="/lab/lab05.html">05: Buffer Overflows</a></li>
+              <li class="jtd-nav-item" data-nav-id="lab6"><a class="jtd-nav-link" href="/lab/lab06.html">06: Control Flow Hijacking</a></li>
+              <li class="jtd-nav-item" data-nav-id="lab7"><a class="jtd-nav-link" href="/lab/lab07.html">07: Symmetric Encryption</a></li>
+              <li class="jtd-nav-item" data-nav-id="lab8"><a class="jtd-nav-link" href="/lab/lab08.html">08: AES &amp; Asymmetric Encryption</a></li>
+              <li class="jtd-nav-item" data-nav-id="lab9"><a class="jtd-nav-link" href="/lab/lab09.html">09: (Extra) RSA &amp; Hashing</a></li>
+              <li class="jtd-nav-item" data-nav-id="lab10"><a class="jtd-nav-link" href="/lab/lab10.html">10: Injection</a></li>
+            </ul>
+          </li>
+          <li class="jtd-nav-item active" data-nav-id="hw">
+            <div class="jtd-nav-section"><button class="jtd-nav-section-toggle" type="button" aria-expanded="true" aria-controls="jtd-nav-children-hw"><span class="jtd-nav-section-title">Homework</span><span style="white-space: pre-wrap">&#x20;</span><svg class="jtd-icon jtd-icon-chevron-right" aria-hidden="true"><use href="/assets/icons/symbols.svg#chevron-right"></use></svg></button></div>
+            <ul class="jtd-nav-list" id="jtd-nav-children-hw">
+              <li class="jtd-nav-item" data-nav-id="hw0"><a class="jtd-nav-link" href="/hw/hw00.html">0: Ethics</a></li>
+              <li class="jtd-nav-item" data-nav-id="hw1"><a class="jtd-nav-link" href="/hw/hw01.html">1: Foundations and Systems</a></li>
+              <li class="jtd-nav-item" data-nav-id="hw2"><a class="jtd-nav-link" href="/hw/hw02.html">2: Software</a></li>
+              <li class="jtd-nav-item" data-nav-id="hw3"><a class="jtd-nav-link" href="/hw/hw03.html">3: Cryptography</a></li>
+              <li class="jtd-nav-item active" data-nav-id="hw4"><a class="jtd-nav-link active" href="/hw/hw04.html">4: Network and Web</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <nav class="header-links" aria-label="Auxiliary">
+        <ul class="header-links-list">
+          <li class="header-links-item"><a class="header-link header-link-icon" target="_blank" rel="noreferrer" href="/" aria-label="home"><svg class="jtd-icon jtd-icon-flowbite-home-outline" aria-hidden="true" style="width: 2em; height: 2em;"><use href="/assets/icons/flowbite.svg#flowbite-home-outline"></use></svg></a></li>
+          <li class="header-links-item"><a class="header-link header-link-icon" target="_blank" rel="noreferrer" href="https://sit.instructure.com/courses/189211" aria-label="canvas"><svg class="jtd-icon" style="width:1.75em;height:1.75em"><use href="/assets/icons/canvas.svg"></use></svg></a></li>
+          <li class="header-links-item"><a class="header-link header-link-icon" target="_blank" rel="noreferrer" href="https://www.gradescope.com/courses/1347336" aria-label="gradescope"><svg class="jtd-icon" style="width:1.75em;height:1.75em"><use href="/assets/icons/gradescope.svg"></use></svg></a></li>
+          <li class="header-links-item"><a class="header-link header-link-icon" target="_blank" rel="noreferrer" href="https://discord.gg/W6ERvYW3zn" aria-label="discord"><svg class="jtd-icon" style="width:1.75em;height:1.75em"><use href="/assets/icons/discord.svg"></use></svg></a></li>
+          <li class="header-links-item"><a class="header-link header-link-icon" target="_blank" rel="noreferrer" href="https://github.com/cs396-stevens" aria-label="github"><svg class="jtd-icon" style="width:1.75em;height:1.75em"><use href="/assets/icons/git-alt.svg"></use></svg></a></li>
+        </ul>
+      </nav>
+      <div class="site-footer">CS396 Fall 2026</div>
+    </header>
+    <div class="main" id="top">
+      <div class="main-header main-header-default" id="main-header">
+        <nav class="header-links" aria-label="Auxiliary">
+          <ul class="header-links-list">
+            <li class="header-links-item"><a class="header-link header-link-icon" target="_blank" rel="noreferrer" href="/" aria-label="home"><svg class="jtd-icon jtd-icon-flowbite-home-outline" aria-hidden="true" style="width: 2em; height: 2em;"><use href="/assets/icons/flowbite.svg#flowbite-home-outline"></use></svg></a></li>
+            <li class="header-links-item"><a class="header-link header-link-icon" target="_blank" rel="noreferrer" href="https://sit.instructure.com/courses/189211" aria-label="canvas"><svg class="jtd-icon" style="width:1.75em;height:1.75em"><use href="/assets/icons/canvas.svg"></use></svg></a></li>
+            <li class="header-links-item"><a class="header-link header-link-icon" target="_blank" rel="noreferrer" href="https://www.gradescope.com/courses/1347336" aria-label="gradescope"><svg class="jtd-icon" style="width:1.75em;height:1.75em"><use href="/assets/icons/gradescope.svg"></use></svg></a></li>
+            <li class="header-links-item"><a class="header-link header-link-icon" target="_blank" rel="noreferrer" href="https://discord.gg/W6ERvYW3zn" aria-label="discord"><svg class="jtd-icon" style="width:1.75em;height:1.75em"><use href="/assets/icons/discord.svg"></use></svg></a></li>
+            <li class="header-links-item"><a class="header-link header-link-icon" target="_blank" rel="noreferrer" href="https://github.com/cs396-stevens" aria-label="github"><svg class="jtd-icon" style="width:1.75em;height:1.75em"><use href="/assets/icons/git-alt.svg"></use></svg></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="main-content-wrap">
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+          <ol class="breadcrumb-nav-list">
+            <li class="breadcrumb-nav-list-item breadcrumb-nav-root"><a href="/">Home</a></li>
+            <li class="breadcrumb-nav-list-item"><span>Homework</span></li>
+            <li class="breadcrumb-nav-list-item"><a href="/hw/hw04.html">4: Network and Web</a></li>
+          </ol>
+        </nav>
+        <div class="main-content" id="main-content">
+          <main class="jtd-page">
+            <h2>Homework 4</h2>
+            <p><strong>Due Date</strong>: <strong>Friday, 12/11/2026, 11:59 PM</strong></p>
+            <p><strong>Late Submission Deadline</strong>: <strong>Friday, 12/18/2026, 11:59 PM</strong></p>
+            <h2>Instructions</h2>
+            <ol>
+              <li>
+                <p>You may work together with other students on this assignment. <em><strong>You must list the names and <code>stevens.edu</code> addresses of anyone you work with. You are still responsible for writing your own solutions and submitting this assignment individually</strong></em></p>
+              </li>
+              <li>
+                <p>All external sources used to assist in answering questions must be cited using <a href="https://ieee-dataport.org/sites/default/files/analysis/27/IEEE%20Citation%20Guidelines.pdf">IEEE-style citations</a>.</p>
+              </li>
+              <li>
+                <p><strong>The use of LLM-based tools on this assignment is limited.</strong></p>
+                <ol>
+                  <li>
+                    <p><strong>You may not use AI to generate your solutions.</strong> If you are found to be doing so, you will receive a 0 on the assignment and be inelligible for extra credit opportunities.</p>
+                  </li>
+                  <li>
+                    <p>The use of AI for conducting research, error/spell-checking, ideation, and other applications that are not detrimental to learning objectives is allowed; <strong>you must cite the model(s) used, (e.g. gpt5.6-sol) and how it was used (e.g. research on &lt;topic>, spell/grammar checking)</strong></p>
+                  </li>
+                </ol>
+              </li>
+              <li>
+                <p>Unless otherwise stated, any assignment involving programming may be completed in any programming language of your choice. If asked, you should be able to explain the details of your source code (e.g. program design and implementation decisions).</p>
+              </li>
+              <li>
+                <p>A PDF of your solutions, along with any source code files written are to be uploaded to Gradescope.</p>
+              </li>
+            </ol>
+            <h3>Submission Format</h3>
+            <ol>
+              <li>
+                <p>The first page of your submission must contain only the following contents:</p>
+                <pre><code>hw: &lt;#>
+name: &lt;name>
+email: &lt;email>
+collaborators:
+- &lt;name1> (&lt;email1>)
+- &lt;name2> (&lt;email2>)
+- &lt;...>
+ai:
+- &lt;model>: &lt;usage1>, &lt;usage2>, &lt;...>
+- &lt;...>
+
+pledge: I pledge on my honor that I have abided by the Stevens Honor System.</code></pre>
+              </li>
+              <li>
+                <p>Solutions to each problem should start on their own page (subparts can continue on the same page).</p>
+              </li>
+              <li>
+                <p>See <a href="https://docs.google.com/document/d/1QDZNqNLRnYC1-6nnqTmjAyoX2yvYtozM1syxntCf87k/edit?usp=sharing">this google doc</a> for an example.</p>
+              </li>
+            </ol>
+            <h2>Problems</h2>
+            <div>
+              <h3>(<em>25 points</em>) Password Cracking!</h3>
+              <p>You have compromised an online server and stolen their list of stored passwords along with the associated usernames and now you want to break into those accounts. (shame on you.) One problem: the server only stored the password <em>hashes</em>. (Seems the server had at least a little bit of <a href="https://en.wikipedia.org/wiki/Defense_in_depth_(computing)">defense in depth</a>). Let’s see if you can recover some passwords anyways…</p>
+              <p>You figure that there must be at least a few users who’ve picked common passwords or reused them, so you go download the top 2000 passwords from the RockYou wordlist, which contains over 14 million unique passwords leaked in data breaches. You put them in a file named <a href="./src/rockyou2000.txt"><code>rockyou2000.txt</code></a>. Time to crack some passwords…</p>
+              <p><strong>Clarification:</strong> <em>For all scripts, the generated output file must be placed in the current working directory.</em> <em>Generated output files are expected to be newline-terminated (there should be a n at the end of the file).</em></p>
+              <ol>
+                <li value="1">
+                  <div>(<em>5 points</em>) Write a script named <code>md5.py</code> that takes a path to a plaintext file as a command line argument (e.g. <code>&lt;filename>.txt</code>) containing a newline-separated list of passwords, hashes every password in the list, and outputs a file named <code>&lt;filename>md5.txt</code> containing each password/hash pair <em>to the current working directory</em>. Each line of the output should be formatted as <code>&lt;password>: &lt;md5hash (hex)></code>, listed in sorted order. <em>Note: you may use the MD5 implementation provided by the <code>hashlib</code> module in Python’s standard library.</em><br></div>
+                </li>
+              </ol>
+              <ol>
+                <li value="2">
+                  <div>(<em>5 points</em>) Write a script named <code>sha256.py</code> that takes a path to a plaintext file as a command line argument (e.g. <code>&lt;filename>.txt</code>) containing a newline-separated list of passwords, hashes every password in the list, and outputs a file named <code>&lt;filename>sha256.txt</code> containing each password/hash pair <em>to the current working directory</em>. Each line of the output should be formatted as <code>&lt;password>: &lt;md5hash (hex)></code>, listed in sorted order. <em>Note: you may use the SHA256 implementation provided by the <code>hashlib</code> module in Python’s standard library.</em><br></div>
+                </li>
+              </ol>
+              <ol>
+                <li value="3">
+                  <div>(<em>5 points</em>) Write a script named <code>find_collisions.py</code> that takes 2 command line arguments: a path to a newline-separated list of user/hash pairs (formatted as <code>&lt;username>: &lt;pwhash (hex)></code> (for <a href="./src/usersmd5.txt">example</a>), and a path to a newline separated list of password/hash pairs (a file generated by one of the previous scripts). The script will output a file named <code>cracked.txt</code> containing a list of user/plaintext password pairs <em>to the current working directory</em>. Each line of the output should be formatted as <code>&lt;username>: &lt;password></code>, listed in sorted order.<br></div>
+                </li>
+              </ol>
+              <ol>
+                <li value="4">
+                  <div>(<em>5 points</em>) What security controls could have been implemented to help mitigate this attack? Name at least 2 distinct controls and describe the effect they would have.<br></div>
+                </li>
+              </ol>
+              <ol>
+                <li value="5">
+                  <div>(<em>5 points</em>) There are many password cracking tools available to attackers. Take a look at <a href="https://hashcat.net/hashcat/">hashcat</a> and read <a href="https://labs.withsecure.com/publications/a-practical-guide-to-cracking-password-hashes">this article</a> on cracking password hashes. List and describe the different kinds of attacks featured in the article.<br></div>
+                </li>
+              </ol>
+            </div>
+            <div>
+              <h3>(<em>35 points</em>) XSS and CSRF CTFs</h3>
+              <p>Complete the following <code>pwn.college</code> XSS and CSRF challenges.</p>
+              <p>For each challenge, in your written report, describe <strong>in your own words</strong> how you completed the challenge.</p>
+              <ol>
+                <li value="1">
+                  <div>(<em>8 points</em>) <em>XSS 1</em>: Injecting HTML elements via Stored XSS<br></div>
+                </li>
+              </ol>
+              <ol>
+                <li value="2">
+                  <div>(<em>12 points</em>) <em>XSS 2</em>: Injecting JS via Stored XSS<br></div>
+                </li>
+              </ol>
+              <ol>
+                <li value="3">
+                  <div>(<em>15 points</em>) <em>CSRF 1</em>: Injecting JS via CSRF<br></div>
+                </li>
+              </ol>
+            </div>
+            <div>
+              <h3>(<em>40 points</em>) Networking CTFs</h3>
+              <p>This set of <code>pwn.college</code> challenges will introduce you to the practical aspects of computer networking, and you’ll be introduced to tools like <code>netcat</code>, <code>nmap</code>, and <code>tshark</code> (Wireshark).</p>
+              <p>For each challenge, in your written report, describe <strong>in your own words</strong> how you completed the challenge.</p>
+              <ol>
+                <li value="1">
+                  <div>
+                    <p>(<em>18 points</em>) The following challenges introduce you to <a href="https://man.openbsd.org/nc.1"><code>netcat</code></a> or <code>nc</code>.</p>
+                    <p><code>netcat</code> is a networking tool for most things involving TCP, UDP, and UNIX-domain sockets.</p>
+                    <p>In this series of challenges, the <code>/challenge/run</code> script will create a subnet with a host that you control, and another server, each with their own IP addresses.</p>
+                    <p>You will be dropped into a root shell on the host and be tasked with interacting with the other server in various ways.</p>
+                    <p><em><strong>Remember to run <code>/challenge/run</code> for all of these challenges before attempting any connections!</strong></em></p>
+                    <p><strong>Complete the following challenges and explain your solutions:</strong></p>
+                    <ol>
+                      <li><em>Connect</em></li>
+                      <li><em>Send</em></li>
+                      <li><em>Listen</em><br><strong>Hint 1</strong>: Check the <a href="https://man.openbsd.org/nc.1">manpage</a> for the CLI option that will allow you to listen instead of send.</li>
+                    </ol>
+                    <p><br></p>
+                  </div>
+                </li>
+              </ol>
+              <ol>
+                <li value="2">
+                  <div>
+                    <p>(<em>10 points</em>) In this challenge, running <code>/challenge/run</code> will put you in a shell on a host in a <a href="https://en.wikipedia.org/wiki/Subnet"><em>subnet</em></a> , where your job is to find the one other server on the subnet that will give you the flag when you connect to it.</p>
+                    <p>The size of the subnet is determined by the <em>subnet mask</em>, (the number after the <code>/</code> in the IP address) which gives the number of top bits in the IPv4 address that correspond to the subnet identifier.</p>
+                    <p>All devices on the same subnet will share that identifier, with the bottom bits providing identification within the subnet.</p>
+                    <p>So if the subnet mask has 24 bits (e.g. <code>10.0.0.0/24</code>), then there are 8 remaining bits to specify devices on the subnet, giving a maximum of 256 devices that can be connected at once, with IP address from <code>10.0.0.0</code> to <code>10.0.0.255</code>.</p>
+                    <p><strong>Complete the <em>Scan 1</em> challenge and explain your solution.</strong></p>
+                    <ul>
+                      <li><strong>Hint 1</strong>: If you opt to write a for loop with ping, you’ll need to specify a timeout and a maximum count, as otherwise ping will send packets indefinitely. You can check the <a href="https://www.manpagez.com/man/8/ping/"><code>ping</code> manpage</a> to find the corresponding CLI options.</li>
+                      <li><strong>Hint 2</strong>: You may also opt to use the <a href="https://linux.die.net/man/1/nmap"><code>nmap</code></a> utility, which is specially designed for network scanning. Nmap is quite fast, but can be made faster if you pick the right options (reducing number of packets sent + parallelization).</li>
+                    </ul>
+                    <p><br></p>
+                  </div>
+                </li>
+              </ol>
+              <ol>
+                <li value="3">
+                  <div>
+                    <p>(<em>12 points</em>) Network monitoring is incredibly important in practical network security.</p>
+                    <p>The <em>Monitor</em> challenges are opportunities to work with <a href="https://www.wireshark.org/">Wireshark</a>, specifically the CLI version of it, <a href="https://www.wireshark.org/docs/man-pages/tshark.html"><code>tshark</code></a>.</p>
+                    <p>After running <code>/challenge/run</code>, you will be placed in a shell on a host that is running a client that is regularly receiving the flag data from another server on the network. Your job is to use <code>tshark</code> to capture those packets, read their contents, and recover the flag.</p>
+                    <h4><code>tshark</code> Basics</h4>
+                    <p>To start monitoring all incoming and outgoing packets on a network interface (e.g. <code>eth0</code>), you can run the command:</p>
+                    <pre><code data-lang="bash"><span style="color: #4b69c6">tshark</span> -i eth0</code></pre>
+                    <p>You can use the <code>ifconfig</code> command to list these interfaces and their associated information.</p>
+                    <p>What you will be really interested in, however, is specifying additional conditions for “capturing” packets. <code>tshark</code> has a filter option <code>-f</code> that will allow us to capture specifically packets being received on a particular port. The filter syntax is identical to the <a href="https://biot.com/capstats/bpf.html">Berkeley Packet Filter syntax</a>.</p>
+                    <p>When using <code>tshark</code>, it is useful to first capture some packets using the <code>-w</code> flag option, for which you can specify a filename (<code>.pcap</code> extension is reasonable) for later review with the <code>-r</code> option.</p>
+                    <p>For example:</p>
+                    <pre><code data-lang="bash"><span style="color: #4b69c6">tshark</span> -f <span style="color: #198810">"</span><span style="color: #198810">host 192.168.1.100 and tcp port 8080</span><span style="color: #198810">"</span> -w traffic.pcap</code></pre>
+                    <p>This would capture packets being sent to the indicated host and tcp port, and save the captured packets to a file named <code>traffic.pcap</code>.</p>
+                    <p>We could then review the packets like so:</p>
+                    <pre><code data-lang="bash"><span style="color: #4b69c6">tshark</span> -r traffic.pcap -Vx</code></pre>
+                    <p>Where <code>-V</code> displays detailed protocol information (from the header) and <code>-x</code> displays the full raw packet bytes in hex with the corresponding ascii character representation.</p>
+                    <aside class="jtd-callout jtd-callout-note" data-kind="note">
+                      <div class="jtd-callout-body">There are plenty of other options for monitoring network traffic. One Python-based option is to use <a href="https://scapy.net/">Scapy</a>, a Python library for packet manipulation that is also available on the challenge instance.</div>
+                    </aside>
+                    <p><strong>Complete the <em>Monitor 1</em> challenge and explain your solution.</strong><br></p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+    <script src="/assets/js/site.js">
+    </script>
+  </body>
+</html>
